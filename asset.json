@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "flip-phone",
+  "title": "Flip phone",
+  "description": "One adjustable flip phone for Blender, like those of about 2005, that opens and shuts.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/flip-phone",
+  "tags": [
+    "2000s",
+    "electronics",
+    "mobile",
+    "modern",
+    "phone",
+    "screen"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
