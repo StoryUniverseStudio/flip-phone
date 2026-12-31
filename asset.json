@@ -1,23 +1,69 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "flip-phone",
   "title": "Flip phone",
   "description": "One adjustable flip phone for Blender, like those of about 2005, that opens and shuts.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/flip-phone",
-  "tags": [
-    "2000s",
-    "electronics",
-    "mobile",
-    "modern",
-    "phone",
-    "screen"
-  ],
+  "tags": ["2000s", "electronics", "mobile", "modern", "phone", "screen"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "phone", "name": "Phone", "offer": {"kind": "node_group", "name": "Flip phone"}, "settings": {"Seed": 1}},
+    {"id": "phone-open", "name": "Phone open", "offer": {"kind": "node_group", "name": "Flip phone"}, "settings": {"Seed": 2, "Open": 2.7}},
+    {
+      "id": "phone-half-open",
+      "name": "Phone half open",
+      "offer": {"kind": "node_group", "name": "Flip phone"},
+      "settings": {"Seed": 3, "Open": 1.7}
+    }
+  ],
+  "movement": [{"offer": {"kind": "node_group", "name": "Flip phone"}, "setting": "Open", "kind": "turn"}],
+  "interface": {
+    "offers": [
+      {
+        "name": "Flip phone",
+        "kind": "node_group",
+        "file": "Flip phone.blend",
+        "settings": [
+          {"name": "Open", "type": "number", "unit": "rad", "default": 0.0, "min": 0.0, "max": 2.8, "description": "0 is shut"},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.048, "min": 0.04, "max": 0.06},
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.092, "min": 0.08, "max": 0.115, "description": "When it is shut"},
+          {
+            "name": "Thickness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0225,
+            "min": 0.018,
+            "max": 0.03,
+            "description": "When it is shut"
+          },
+          {
+            "name": "Corner radius",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0125,
+            "min": 0.008,
+            "max": 0.018,
+            "description": "Seen from above"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Case", "Inside", "Keys", "Screen", "Outer screen", "Trim"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Flip phone", "kind": "object", "file": "Flip phone.blend"}
+    ]
   }
 }
